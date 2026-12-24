@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  acmevoice-next:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: acmevoice-next-production
+    ports:
+      - "3101:3000"
+    env_file:
+      - prod-docker.env
+    environment:
+      - NODE_ENV=production
